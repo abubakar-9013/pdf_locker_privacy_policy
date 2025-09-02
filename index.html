@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFLocker Privacy Policy</title>
+    <style>
+        :root {
+            --primary-color: #ea580c;
+            --secondary-color: #f97316;
+            --accent-color: #fb923c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transform: translateY(20px);
+            animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes slideInUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><path d="M15 20 L15 30 L25 30 L25 20 Z M17 15 L23 15 M20 12 L20 15 M20 30 L20 33" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/><path d="M35 35 L35 45 L45 45 L45 35 Z M37 30 L43 30 M40 27 L40 30 M40 45 L40 48" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/></svg>');
+            animation: drift 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { transform: rotate(0deg) translate(-20px, -20px); }
+            100% { transform: rotate(360deg) translate(-20px, -20px); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 3rem 2rem;
+        }
+
+        .meta-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .intro {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff7ed, #fed7aa);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 0.6s ease-out forwards;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .section:nth-child(3) { --delay: 0.1s; }
+        .section:nth-child(4) { --delay: 0.2s; }
+        .section:nth-child(5) { --delay: 0.3s; }
+        .section:nth-child(6) { --delay: 0.4s; }
+        .section:nth-child(7) { --delay: 0.5s; }
+        .section:nth-child(8) { --delay: 0.6s; }
+        .section:nth-child(9) { --delay: 0.7s; }
+        .section:nth-child(10) { --delay: 0.8s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .section p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .section ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .section li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .section li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(251, 146, 60, 0.1) 0%, rgba(251, 146, 60, 0.2) 100%);
+            color: var(--text-dark);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .important-note {
+            background: linear-gradient(135deg, #fff7ed, #fed7aa);
+            border: 1px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-weight: 600;
+            color: #c2410c;
+        }
+
+        .security-note {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 1px solid #10b981;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-weight: 600;
+            color: #065f46;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .contact-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 2rem 1.5rem;
+            }
+
+            .meta-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🔒 PDFLocker</h1>
+            <p>Privacy Policy & Data Protection</p>
+        </header>
+
+        <main class="content">
+            <div class="meta-info">
+                <div class="meta-item">
+                    <div class="meta-label">Last Updated</div>
+                    <div class="meta-value">September 2, 2025</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Effective Date</div>
+                    <div class="meta-value">September 2, 2025</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Version</div>
+                    <div class="meta-value">1.0</div>
+                </div>
+            </div>
+
+            <div class="intro">
+                This Privacy Policy describes how <span class="highlight">PDFLocker</span> ("we", "our", or "us") handles your data when you use our PDF password protection application. We are committed to protecting your privacy and ensuring the security of your documents.
+            </div>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h2>Information We Collect</h2>
+                </div>
+                <p>PDFLocker operates with minimal data collection and does not require user registration. We do not collect personally identifiable information such as names, email addresses, or phone numbers.</p>
+                <p>We may collect the following limited information:</p>
+                <ul>
+                    <li><strong>Usage Analytics:</strong> Anonymous data about app usage patterns and feature interactions.</li>
+                    <li><strong>Device Information:</strong> Basic device specifications, OS version, and app version for compatibility purposes.</li>
+                    <li><strong>Error Reports:</strong> Crash logs and error data to improve app stability (no personal data included).</li>
+                </ul>
+                <div class="important-note">
+                    <strong>Document Privacy:</strong> PDFs you lock or unlock are processed locally on your device and are never uploaded to our servers or transmitted elsewhere.
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h2>How We Process Your Documents</h2>
+                </div>
+                <p>PDFLocker processes your PDF documents entirely on your device:</p>
+                <ul>
+                    <li>All PDF locking and unlocking operations happen locally</li>
+                    <li>Your documents and passwords never leave your device</li>
+                    <li>No document content is stored, cached, or transmitted by the app</li>
+                    <li>Passwords are processed in memory only and are not saved anywhere</li>
+                </ul>
+                <div class="security-note">
+                    <strong>Security Guarantee:</strong> Your PDF documents and passwords remain completely private and secure on your device at all times.
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h2>How We Use Information</h2>
+                </div>
+                <p>The limited anonymous data we collect is used solely to:</p>
+                <ul>
+                    <li>Maintain and improve app functionality</li>
+                    <li>Fix bugs and enhance user experience</li>
+                    <li>Analyze app performance and stability</li>
+                    <li>Ensure compatibility across different devices and OS versions</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h2>Data Sharing</h2>
+                </div>
+                <p>We have a strict no-sharing policy for user data:</p>
+                <ul>
+                    <li>No personal information is collected or shared</li>
+                    <li>No document data is transmitted or shared with third parties</li>
+                    <li>Anonymous usage analytics may be shared with our analytics provider only</li>
+                    <li>No advertising networks have access to any user data</li>
+                </ul>
+                <div class="important-note">
+                    <strong>Zero Document Sharing:</strong> Your PDF files and passwords are never shared, transmitted, or accessible to anyone except you.
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <h2>Children's Privacy</h2>
+                </div>
+                <p>PDFLocker is safe for users of all ages, including children. Since we don't collect personal information, there are no special privacy concerns for younger users. The app functions the same for all users regardless of age.</p>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    <h2>Security Measures</h2>
+                </div>
+                <p>We implement comprehensive security measures to protect your privacy:</p>
+                <ul>
+                    <li>All PDF processing occurs locally on your device with no cloud involvement</li>
+                    <li>Passwords are handled securely in memory and never stored</li>
+                    <li>The app uses industry-standard encryption for PDF password protection</li>
+                    <li>No network connections are made during document processing</li>
+                    <li>App data is protected by your device's security measures</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    <h2>Data Retention</h2>
+                </div>
+                <p>PDFLocker follows a minimal data retention approach:</p>
+                <ul>
+                    <li>No document data is retained after processing</li>
+                    <li>Passwords are immediately cleared from memory after use</li>
+                    <li>Only anonymous usage statistics are retained for app improvement</li>
+                    <li>You can clear all app data through your device settings at any time</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">8</div>
+                    <h2>Your Rights and Choices</h2>
+                </div>
+                <p>You have full control over your privacy:</p>
+                <ul>
+                    <li>Disable analytics sharing in app settings (if available)</li>
+                    <li>Clear all app data through device settings</li>
+                    <li>Uninstall the app to remove all associated data</li>
+                    <li>Contact us with any privacy-related questions</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">9</div>
+                    <h2>Changes to This Policy</h2>
+                </div>
+                <p>We may update this Privacy Policy occasionally to reflect app improvements or regulatory changes. We will notify users of significant updates through the app and by updating the "Last Updated" date. Continued use of the app after changes indicates acceptance of the updated policy.</p>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">10</div>
+                    <h2>Contact Us</h2>
+                </div>
+                <p>If you have questions about this Privacy Policy, need support, or want to learn more about our privacy practices:</p>
+                
+                <div class="contact-section">
+                    <h3>Get in Touch</h3>
+                    <p>For privacy questions, support, or feedback about PDFLocker</p>
+                    <a href="mailto:abubakar@yahoo.com" class="contact-link">
+                        📧 abubakar@yahoo.com
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 PDFLocker. All rights reserved. | Your documents stay private and secure.</p>
+        </footer>
+    </div>
+</body>
+</html>
